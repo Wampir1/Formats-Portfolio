@@ -1,0 +1,16 @@
+# Allowlist: credentials, working databases, Git and evidence never enter context.
+**
+!Dockerfile
+!requirements.txt
+!requirements-dev.txt
+!formats/
+!formats/**
+!public/
+!public/formats/
+!public/formats/**
+!tests/
+!tests/**
+**/__pycache__/
+**/*.pyc
+**/*.sqlite*
+**/.secrets/

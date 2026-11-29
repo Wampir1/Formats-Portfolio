@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Новая новость — Formats{% endblock %}
+{% block content %}
+<p class="eyebrow">DemoLabs · кабинет владельца</p>
+<h1>Начните с новости</h1>
+<p class="intro">Вставьте исходный текст и отправьте его на обработку.</p>
+<div class="status-note"><span class="status-dot" aria-hidden="true"></span><p>{% if delivery_enabled %}Из новости получится один частный Google-документ на русском: письмо, Telegram, Instagram, пуш, баннер и пресс-релиз. Ссылка появится в задании и останется в истории.{% elif editorial_enabled %}OpenAI gpt-6.2-sol подготовит редакционное ТЗ и шесть форматов на русском, включая пресс-релиз. Проверенные материалы сохранятся в задании.{% else %}Локальная демонстрация: ответ поддельный. AI не вызывается, документ Google не создаётся. Новость и история сохраняются на этом компьютере.{% endif %}</p></div>
+<form action="{{ prefix }}/jobs" method="post" class="stack news-form" data-news-form>
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <input type="hidden" name="request_id" value="{{ request_id }}">
+  <label for="news">Текст новости</label>
+  <textarea id="news" name="news" rows="12" placeholder="Вставьте новость сюда" required aria-describedby="news-help"></textarea>
+  <p id="news-help" class="muted">После отправки вкладку можно закрыть. Состояние задания останется в истории.</p>
+  <p class="error" role="alert" data-form-error hidden>Вставьте текст новости</p>
+  <button class="button" type="submit">{% if editorial_enabled %}Подготовить материалы{% else %}Запустить демонстрацию{% endif %} <span aria-hidden="true">↗</span></button>
+</form>
+{% include 'jobs_list.html' %}
+{% endblock %}

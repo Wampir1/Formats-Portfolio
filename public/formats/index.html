@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formats — демонстрационный сервис подготовки материалов по новости: шесть форматов на русском в одном документе Google.">
+  <title>Formats — одна новость, шесть форматов</title>
+  <link rel="stylesheet" href="/formats/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="/formats/" aria-label="Formats — главная"><span class="brand-mark" aria-hidden="true">F</span>Formats</a>
+      <nav aria-label="Основная навигация"><a href="/formats/login">Кабинет</a><a href="#process">Как это работает</a><a href="/formats/privacy.html">Конфиденциальность</a></nav>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">Редакционный помощник</p>
+          <h1 id="hero-title">Одна новость.<br><span>Шесть форматов.</span><br>На русском.</h1>
+          <p class="intro">Formats помогает владельцу подготовить письмо, посты для Telegram и Instagram, пуш-уведомление, баннер и пресс-релиз по одной исходной новости.</p>
+          <a class="button" href="#process">Узнать, как устроен сервис <span aria-hidden="true">↗</span></a>
+        </div>
+        <aside class="document" aria-label="Схема итогового документа">
+          <div class="doc-top"><span class="doc-icon" aria-hidden="true">≡</span><span>Один документ Google</span></div>
+          <div class="languages" aria-label="Вкладки документа"><span class="selected">RU</span></div>
+          <ol class="formats-list"><li><span>01</span>Письмо</li><li><span>02</span>Telegram</li><li><span>03</span>Instagram</li><li><span>04</span>Пуш-уведомление</li><li><span>05</span>Баннер</li><li><span>06</span>Пресс-релиз</li></ol>
+          <p class="doc-note">Все шесть разделов в одной вкладке RU.<br>Документ на диске владельца.</p>
+        </aside>
+      </section>
+      <section class="status-note" aria-labelledby="status-title"><span class="status-dot" aria-hidden="true"></span><div><h2 id="status-title">Закрытый кабинет владельца</h2><p>Вставьте новость в кабинете. Formats подготовит шесть форматов на русском и сохранит проверенные тексты в одном частном документе Google. Состояние обработки и ссылка останутся в истории.</p></div></section>
+      <section id="process" class="section" aria-labelledby="process-title">
+        <p class="eyebrow">От исходного текста к материалам</p><h2 id="process-title">Как работает Formats</h2>
+        <ol class="steps">
+          <li><span class="step-number">1</span><div><h3>Вставить новость</h3><p>Один владелец входит в кабинет и вставляет текст. Регистрация и загрузка файлов не предусмотрены.</p></div></li>
+          <li><span class="step-number">2</span><div><h3>Подготовить тексты</h3><p>OpenAI GPT-6.2 Sol составляет редакционное задание по новости. Затем та же модель получает новость, принятое задание и постоянные правила и пишет шесть форматов на русском, включая пресс-релиз по постоянному сценарию.</p></div></li>
+          <li><span class="step-number">3</span><div><h3>Получить документ</h3><p>Python на сервере управляет заданиями, проверяет длины и обязательные строки и сохраняет один частный документ Google в папке сервиса на диске владельца. В документе одна вкладка RU.</p></div></li>
+        </ol>
+      </section>
+      <section class="data-summary section" aria-labelledby="data-title"><div><p class="eyebrow">Данные и доступ</p><h2 id="data-title">Понятный путь данных</h2></div><div><p>Для подготовки задания и текстов исходная новость передаётся OpenAI API. Рабочие данные заданий хранятся в базе приложения; готовый документ — в Google Drive владельца.</p><p>Подключение Google выполняется через разрешение <code>drive.file</code>: приложение работает с созданными им или отдельно предоставленными ему файлами. Доступ ко всему диску не запрашивается. Google-пароль приложению не нужен.</p><a class="text-link" href="/formats/privacy.html">Обработка, хранение и удаление данных <span aria-hidden="true">↗</span></a></div></section>
+
+    </main>
+    <footer><span>Formats · демонстрационный проект</span><a href="/formats/privacy.html">Политика конфиденциальности</a></footer>
+  </div>
+</body>
+</html>

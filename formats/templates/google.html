@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Google Drive</h1>
+<p>Formats запрашивает доступ только к файлам, созданным или выбранным для приложения. Пароль Google в Formats не вводится.</p>
+{% if outcome == 'connected' %}<p role="status">Согласие сохранено, самостоятельное обновление доступа проверено.</p>{% endif %}
+{% if outcome == 'failed' %}<p role="alert">Подключение не завершено. Повторите подключение.</p>{% endif %}
+{% if token_saved %}<p>Код длительного доступа сохранён закрыто. Наличие файла само по себе не подтверждает действующий доступ.</p>{% endif %}
+{% if configured %}
+<form method="post" action="{{ prefix }}/google/connect">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+<button type="submit">Подключить Google Drive</button>
+</form>
+{% else %}<p>Серверная настройка Google ещё не подключена.</p>{% endif %}
+<p><a href="{{ prefix }}/app">В кабинет</a></p>
+{% endblock %}

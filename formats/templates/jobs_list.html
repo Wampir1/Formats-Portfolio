@@ -1,0 +1,10 @@
+<section class="history-section" aria-labelledby="history-title">
+  <h2 id="history-title">История заданий</h2>
+  {% if jobs %}
+  <ol class="jobs-list">
+    {% for job in jobs %}
+    <li><a href="{{ prefix }}/jobs/{{ job.id }}">{{ job.created | date }} <span class="job-id">{{ job.id[:8] }}</span></a><span class="badge">{{ job.label }}</span></li>
+    {% endfor %}
+  </ol>
+  {% else %}<p class="muted">Пока нет заданий. Отправьте первую новость.</p>{% endif %}
+</section>

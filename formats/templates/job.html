@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Задание — Formats{% endblock %}
+{% block content %}
+<p class="eyebrow">{% if editorial_enabled %}DemoLabs · материалы{% else %}Демонстрационный режим{% endif %} · {{ job.created | date }}</p>
+<h1>Обработка новости</h1>
+<p class="badge" role="status" {% if job.view_status in ['queued', 'processing', 'delivery_queued', 'delivery_processing'] %}data-poll-url="{{ prefix }}/api/jobs/{{ job.id }}" data-initial-status="{{ job.view_status }}"{% endif %}>{{ job.label }}</p>
+<p class="muted">Задание {{ job.id }}</p>
+{% if result %}
+<section class="result"><h2>{% if job.status == 'brief_ready' %}Редакционное ТЗ сохранено{% elif job.status == 'texts_ready' %}Материалы сохранены{% else %}Демонстрационный результат{% endif %}</h2><p>{{ result.message }}</p></section>
+{% if result.url %}<p><a href="{{ result.url }}" target="_blank" rel="noopener noreferrer">Открыть документ Google</a></p>{% endif %}
+{% elif job.error %}
+<p class="error" role="alert">{{ job.error }}</p>
+{% else %}
+<p>Задание сохранено. Обработчик продолжит работу, даже если закрыть эту вкладку.</p>
+<noscript><p>JavaScript выключен. Обновите страницу, чтобы увидеть новое состояние.</p></noscript>
+{% endif %}
+{% if delivery and delivery.status == 'failed' %}<p class="error" role="alert">{{ delivery.error }}</p>{% endif %}
+{% if delivery_enabled and job.status == 'texts_ready' and (not delivery or delivery.status == 'failed') %}
+<form action="{{ prefix }}/jobs/{{ job.id }}/delivery" method="post">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+<button class="button" type="submit">{% if delivery %}Повторить доставку{% else %}Создать документ Google{% endif %}</button>
+</form>
+{% endif %}
+{% for language, set in texts.items() if language == 'RU' %}
+<details class="source"><summary>Материалы {{ language }}</summary>
+<h2>Письмо</h2>
+{% for header, preheader in (email_variants if job.content_version >= 3 else email_variants[:1]) %}
+{% if job.content_version >= 3 %}<h3>Вариант {{ loop.index }}</h3>{% endif %}
+<pre>Хедер: {{ rich_text(set, header) }}</pre><pre>Прехедер: {{ rich_text(set, preheader) }}</pre>
+{% endfor %}<pre>{{ rich_text(set, 'email_body') }}</pre>
+<h2>Telegram</h2><pre>{{ rich_text(set, 'telegram') }}</pre>
+<h2>Instagram</h2><pre>{{ rich_text(set, 'instagram') }}</pre>
+<h2>Пуш</h2><pre>{{ rich_text(set, 'push_first') }}
+{{ rich_text(set, 'push_second') }}</pre>
+<h2>Баннер</h2><pre>{{ rich_text(set, 'banner') }}</pre>
+{% if job.content_version >= 2 %}<h2>Пресс-релиз</h2>
+{% for text in rich_press_blocks(set) %}<pre>{{ text }}</pre>{% endfor %}
+{% endif %}</details>
+{% endfor %}
+{% if brief %}<details class="source"><summary>Редакционное ТЗ OpenAI</summary><pre>{{ brief.text }}</pre></details>{% endif %}
+<details class="source"><summary>Исходная новость</summary><pre>{{ job.news }}</pre></details>
+<p><a href="{{ prefix }}/history">История заданий</a> · <a href="{{ prefix }}/app">Добавить новость</a></p>
+{% endblock %}
